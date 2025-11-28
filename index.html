@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lamp Toggle Page</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #0b0f16;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+        color: white;
+    }
+
+    /* =================== LAMP =================== */
+
+    .lamp-container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    /* Lamp Shade */
+    .shade {
+        width: 130px;
+        height: 95px;
+        background: linear-gradient(#6fc38a, #4f8e66);
+        border-radius: 10px 10px 60px 60px;
+        position: relative;
+        transition: 0.3s ease;
+    }
+
+    /* Eyes */
+    .shade::before,
+    .shade::after {
+        content: "";
+        width: 12px;
+        height: 12px;
+        background: #111;
+        border-radius: 50%;
+        position: absolute;
+        top: 35%;
+    }
+
+    .shade::before { left: 30%; }
+    .shade::after { right: 30%; }
+
+    /* Mouth */
+    .mouth {
+        width: 25px;
+        height: 12px;
+        background: #111;
+        border-radius: 0 0 20px 20px;
+        position: absolute;
+        bottom: 28%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* Lamp Neck */
+    .neck {
+        width: 10px;
+        height: 90px;
+        background: #d6d6d6;
+    }
+
+    /* Lamp Base */
+    .base {
+        width: 110px;
+        height: 20px;
+        background: #d6d6d6;
+        border-radius: 20px;
+        margin-top: 5px;
+    }
+
+    /* Pull Chain */
+    .chain {
+        width: 3px;
+        height: 70px;
+        background: #ccc;
+        position: absolute;
+        right: -18px;
+        top: 10px;
+    }
+
+    .chain-ball {
+        width: 15px;
+        height: 15px;
+        background: #eee;
+        border-radius: 50%;
+        margin-top: 70px;
+        position: absolute;
+        right: -22px;
+        transition: 0.2s ease;
+    }
+
+    .chain-ball.active {
+        transform: translateY(8px);
+    }
+
+    /* Glow when lamp ON */
+    .lamp-on .shade {
+        box-shadow: 0 0 25px #8eedad;
+    }
+
+    /* =================== CARD =================== */
+
+    .card {
+        width: 350px;
+        padding: 25px;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(12px);
+        border-radius: 16px;
+        margin-top: 30px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.4s ease;
+        border: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+    }
+
+    .card.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .card h2 {
+        margin-bottom: 10px;
+        font-size: 22px;
+    }
+
+    .card p {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .card button {
+        padding: 12px 25px;
+        border-radius: 8px;
+        border: none;
+        background: #00ff99;
+        color: black;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 0 10px #00ffbb;
+        transition: 0.2s ease;
+    }
+
+    .card button:hover {
+        background: #00ffbb;
+    }
+
+    /* Suggestion Text */
+    .hint {
+        margin-top: 15px;
+        font-size: 14px;
+        opacity: 0.7;
+        animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { opacity: 0.5; }
+        to { opacity: 1; }
+    }
+
+    /* =================== RESPONSIVE =================== */
+    @media (max-width: 500px) {
+        .shade {
+            width: 100px;
+            height: 75px;
+        }
+        .shade::before { left: 28%; width: 10px; height: 10px; }
+        .shade::after { right: 28%; width: 10px; height: 10px; }
+        .mouth {
+            width: 20px;
+            height: 10px;
+            bottom: 25%;
+        }
+        .base {
+            width: 80px;
+        }
+        .neck {
+            width: 8px;
+            height: 70px;
+        }
+        .chain-ball {
+            width: 12px;
+            height: 12px;
+            right: -18px;
+        }
+        .card {
+            width: 90%;
+            padding: 20px;
+        }
+        .card h2 { font-size: 20px; }
+        .card p { font-size: 14px; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="lamp-container" id="lamp">
+    <div class="shade">
+        <div class="mouth"></div>
+    </div>
+    <div class="neck"></div>
+    <div class="base"></div>
+
+    <div class="chain"></div>
+    <div class="chain-ball" id="chainBall"></div>
+</div>
+
+<div class="hint" id="hint">Click the chain ⚪ to turn on the lamp</div>
+
+<div class="card" id="card">
+    <h2>Data Fusion'25</h2>
+    <p>Join us at Data Fusion'25! Click below to get started and be part of our exciting tech journey.</p>
+    <button onclick="window.open('https://forms.gle/LSpxQeVJXEx36mBm8', '_blank')">Get Started</button>
+</div>
+
+<script>
+    const lamp = document.getElementById('lamp');
+    const chainBall = document.getElementById('chainBall');
+    const card = document.getElementById('card');
+    const hint = document.getElementById('hint');
+
+    let isOn = false;
+
+    lamp.addEventListener('click', () => {
+        isOn = !isOn;
+
+        chainBall.classList.toggle("active");
+        lamp.classList.toggle("lamp-on");
+        card.classList.toggle("visible");
+
+        // Show hint only when lamp is OFF
+        if (!isOn) {
+            hint.style.display = "block";
+            hint.textContent = " Click the chain ⚪ to turn on the lamp";
+        } else {
+            hint.style.display = "none";
+        }
+    });
+</script>
+
+</body>
+</html>
